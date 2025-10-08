@@ -20,6 +20,7 @@ class server final {
 	static auto show(evhttp_request* req, void* arg) -> void;
 
 	// Helper functions
+	static auto add_cors_headers(evhttp_request* req) -> void;
 	static auto generate_file_list(const std::vector<storage_info>& files) -> std::string;
 	static auto format_size(uint64_t bytes) -> std::string;
 	static auto get_etag(const storage_info& info) -> std::string;

@@ -119,12 +119,18 @@ auto file_util::compress(const std::string& content, int format) const -> bool {
 
 auto file_util::decompress(const std::string& download_path) const -> bool {
 	auto compressed_data = std::string{};
+	auto decompressed_data = std::string{};
+
 	if (!read_file(compressed_data)) {
 		common::ERROR("server_logger", "Cannot decompress data of file: {}", get_file_name().c_str());
 		return false;
 	}
 
-	auto decompressed_data = bundle::unpack(compressed_data);
+	if (!bundle::unpack(decompressed_data, compressed_data)) {
+		common::ERROR("server_logger", "Failed to unpack compressed data");
+		return false;
+	}
+
 	auto decompressed_file = file_util(download_path);
 	return decompressed_file.write_content(decompressed_data.c_str(), decompressed_data.size());
 }
